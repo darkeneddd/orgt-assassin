@@ -71,7 +71,7 @@
 
     if (G.phase === "ended") {
       card.appendChild(el("h2", null, "Thank you for playing"));
-      card.appendChild(el("p", null, "The game is over. The winner is crowned at ORGT Prom on " + G.crowningDates + "."));
+      card.appendChild(el("p", null, "The game is over. The winner is crowned at ORGT Prom and Memories Night on " + G.crowningDates + "."));
       return;
     }
 
@@ -134,7 +134,7 @@
       { when: fmtET(start, true), what: "Game starts", done: start },
       { when: "Fridays 9 pm", what: "Weekly dispatch", href: "dispatches.html", done: lastFriday },
       { when: fmtET(end, true), what: "Game ends. The Report a Kill form closes.", done: end },
-      { when: G.crowningDates, what: "Winner crowned at ORGT Prom", done: crownEnd }
+      { when: G.crowningDates, what: "Winner crowned at ORGT Prom and Memories Night", done: crownEnd }
     ];
 
     var now = new Date();

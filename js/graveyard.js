@@ -7,9 +7,11 @@
 
   // An agent with a "date" is out of the game. No "date" means still in play.
   // "inactive": true means they left the game rather than being killed, so they get a dash instead of an X.
+  // Add "purged": true if they were removed from the game rather than choosing to leave.
   function tomb(p) {
     var out = !!p.date;
     var left = out && !!p.inactive;
+    var gone = p.purged ? "Purged " : "Left the game ";
     var li = el("li", "card tomb" + (out ? " tomb--out" : "") + (left ? " tomb--left" : ""));
     var photo = el("div", "photo");
     var img = el("img");
@@ -27,7 +29,7 @@
     }
     li.appendChild(photo);
     li.appendChild(el("p", "name", p.name));
-    li.appendChild(el("p", "when", out ? (left ? "Left the game " : "Eliminated ") + S.fmtDate(p.date) : "Active"));
+    li.appendChild(el("p", "when", out ? (left ? gone : "Eliminated ") + S.fmtDate(p.date) : "Active"));
     if (p.sample) li.appendChild(el("span", "sample-tag", "SAMPLE - DELETE ME"));
     return li;
   }
@@ -44,9 +46,11 @@
         box.replaceWith(e);
         return;
       }
-      var left = rows.filter(function (p) { return p.date && p.inactive; }).length;
+      var left = rows.filter(function (p) { return p.date && p.inactive && !p.purged; }).length;
+      var purged = rows.filter(function (p) { return p.date && p.inactive && p.purged; }).length;
       var fallen = rows.filter(function (p) { return p.date && !p.inactive; }).length;
-      count.textContent = (rows.length - fallen - left) + " active, " + fallen + " fallen" + (left ? ", " + left + " left the game" : "");
+      count.textContent = (rows.length - fallen - left - purged) + " active, " + fallen + " fallen" +
+        (left ? ", " + left + " left the game" : "") + (purged ? ", " + purged + " purged" : "");
       rows.forEach(function (p) { box.appendChild(tomb(p)); });
     });
   }

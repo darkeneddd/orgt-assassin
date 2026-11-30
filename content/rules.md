@@ -38,7 +38,7 @@ The game ends when one assassin remains. If no one remains alone when the game e
 Kills must be submitted through the Report a Kill form before the game ends. Reports after that do not count.
 
 ## Prize
-The winner is crowned at ORGT Prom.
+The winner is crowned at ORGT Prom and Memories Night.
 
 ## Clarifications
 - You may not steal or break others' carabiners. You may grab and toss one away if someone is attacking you.
