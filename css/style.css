@@ -305,6 +305,21 @@ section.block > h2 { color: var(--accent); }
 .cf-tree li:last-child::before { bottom: auto; height: 1.85rem; }
 .cf-tree li::after { content: ""; position: absolute; left: 0; top: 1.85rem; width: 0.7rem; border-top: 2px solid var(--stamp-red); }
 
+/* Dossier: tap a Graveyard card once the finale is unlocked */
+.tomb-open { position: absolute; inset: 0; width: 100%; background: none; border: 2px solid transparent; border-radius: var(--radius); cursor: pointer; padding: 0; }
+.tomb-open:hover { border-color: var(--stamp-red); }
+.dossier-hint { color: var(--muted); font-size: 0.9rem; margin: -0.6rem 0 1rem; }
+.dossier { width: min(26rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: 1.25rem; background: var(--paper); color: var(--ink); border: 4px double var(--stamp-red); border-radius: var(--radius); box-shadow: var(--card-shadow); }
+.dossier::backdrop { background: rgba(0, 0, 0, 0.75); }
+.dossier .top { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.9rem; }
+.dossier .top img { width: 5.5rem; height: 5.5rem; object-fit: cover; border: 3px solid var(--ink); border-radius: var(--radius); flex: none; }
+.dossier h3 { font-size: 1.35rem; margin: 0 0 0.45rem; }
+.dossier .stamp { font-size: 0.75rem; letter-spacing: 0.06em; }
+.dossier h4 { font-family: var(--font-heading); font-weight: 400; color: var(--stamp-red); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; margin: 0.9rem 0 0.25rem; }
+.dossier ol { margin: 0; padding-left: 1.3rem; }
+.dossier p.none { margin: 0; color: var(--ink-soft); }
+.dossier .close { display: block; margin: 1.1rem auto 0; background: var(--ink); color: var(--paper); border: 0; border-radius: var(--radius); font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.1em; padding: 0.6rem 1.6rem; cursor: pointer; }
+
 /* ---------- Dispatches ---------- */
 .dispatch-list { display: grid; gap: 1.25rem; }
 .dispatch h2 { color: var(--ink); font-size: 1.5rem; margin-bottom: 0.1rem; }

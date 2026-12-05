@@ -34,10 +34,61 @@
     return li;
   }
 
+  /* Dossier: one agent's targets, hunters and kills, from data/dossiers.json. */
+  function makeDossier() {
+    var dialog = el("dialog", "dossier");
+    dialog.setAttribute("aria-labelledby", "dossier-name");
+    document.body.appendChild(dialog);
+    // A click on the darkened page around the file closes it.
+    dialog.addEventListener("click", function (e) {
+      var r = dialog.getBoundingClientRect();
+      if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+    });
+
+    function section(title, items) {
+      dialog.appendChild(el("h4", null, title));
+      if (!items.length) {
+        dialog.appendChild(el("p", "none", "None"));
+        return;
+      }
+      var list = el("ol");
+      items.forEach(function (t) { list.appendChild(el("li", null, t)); });
+      dialog.appendChild(list);
+    }
+
+    return function (p, file) {
+      dialog.textContent = "";
+      var top = el("div", "top");
+      var img = el("img");
+      img.src = p.photo || SILHOUETTE;
+      img.alt = "";
+      top.appendChild(img);
+      var head = el("div");
+      var name = el("h3", null, p.name);
+      name.id = "dossier-name";
+      head.appendChild(name);
+      head.appendChild(el("span", "stamp", file.ending));
+      top.appendChild(head);
+      dialog.appendChild(top);
+      section("Hunted", file.hunted);
+      section("Hunted by", file.huntedBy);
+      section("Kills", file.kills);
+      var close = el("button", "close", "Close file");
+      close.type = "button";
+      close.addEventListener("click", function () { dialog.close(); });
+      dialog.appendChild(close);
+      dialog.showModal();
+    };
+  }
+
   function initGrid() {
     var box = document.getElementById("tombs");
     var count = document.getElementById("fallen-count");
-    S.loadJSON("data/graveyard.json").catch(function () { return []; }).then(function (rows) {
+    // Dossiers name targets and hunters, so they are only loaded once the finale is unlocked.
+    var files = G.finaleUnlocked ? S.loadJSON("data/dossiers.json").catch(function () { return null; }) : Promise.resolve(null);
+    var graves = S.loadJSON("data/graveyard.json").catch(function () { return []; });
+    Promise.all([graves, files]).then(function (loaded) {
+      var rows = loaded[0], dossiers = loaded[1];
       // Alphabetical, so a card stays put when its agent is eliminated.
       rows = (rows || []).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
       if (!rows.length) {
@@ -51,7 +102,19 @@
       var fallen = rows.filter(function (p) { return p.date && !p.inactive; }).length;
       count.textContent = (rows.length - fallen - left - purged) + " active, " + fallen + " fallen" +
         (left ? ", " + left + " left the game" : "") + (purged ? ", " + purged + " purged" : "");
-      rows.forEach(function (p) { box.appendChild(tomb(p)); });
+      var open = dossiers ? makeDossier() : null;
+      if (open) box.parentNode.insertBefore(el("p", "dossier-hint", "Tap a photo to open that agent's dossier."), box);
+      rows.forEach(function (p) {
+        var li = tomb(p);
+        if (open && dossiers[p.name]) {
+          var b = el("button", "tomb-open");
+          b.type = "button";
+          b.setAttribute("aria-label", "Open the dossier for " + p.name);
+          b.addEventListener("click", function () { open(p, dossiers[p.name]); });
+          li.appendChild(b);
+        }
+        box.appendChild(li);
+      });
     });
   }
 
