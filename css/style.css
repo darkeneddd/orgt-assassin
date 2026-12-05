@@ -145,6 +145,18 @@ img, svg { max-width: 100%; }
 .countdown .lbl { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
 .game-over { margin-top: 1rem; font-size: 1.6rem; }
 
+/* Champions banner, shown under the hero once the game has ended */
+.champs { text-align: center; border: 4px double var(--stamp-red); }
+.champs h2 { color: var(--ink); font-size: clamp(1.7rem, 7vw, 2.6rem); text-transform: uppercase; letter-spacing: 0.06em; margin: 0.8rem 0 1rem; }
+.champ-list { list-style: none; display: flex; justify-content: center; gap: 1.25rem; margin: 0; padding: 0; }
+.champ-list li { flex: 0 1 15rem; min-width: 0; }
+.champ-photo { position: relative; }
+.champ-photo > img:first-child { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--ink); border-radius: var(--radius); }
+.champ-photo .crown { position: absolute; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55)); }
+.champ-name { font-family: var(--font-heading); font-size: clamp(1rem, 4.5vw, 1.4rem); line-height: 1.25; margin: 0.6rem 0 0; }
+.champ-note { color: var(--ink-soft); font-size: 0.9rem; margin: 0; }
+.champ-when { margin: 1.1rem 0 0; font-family: var(--font-heading); color: var(--stamp-red); }
+
 section.block { margin-top: 2.5rem; }
 section.block > h2 { color: var(--accent); }
 
@@ -270,6 +282,28 @@ section.block > h2 { color: var(--accent); }
 .chain-mock .row { display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
 .chain-mock .node { background: #000; height: 1.6rem; border-radius: 2px; }
 .chain-mock .caption { margin: 1rem 0 0; text-align: center; font-family: var(--font-heading); font-size: 1.1rem; }
+
+/* Case File once unlocked: one kill tree per survivor (case-file.html) */
+.cf-intro { text-align: center; max-width: 36rem; margin: 0 auto 1.25rem; }
+.cf-grid { display: grid; gap: 1.25rem; align-items: start; margin-bottom: 1.25rem; }
+@media (min-width: 800px) { .cf-grid { grid-template-columns: 1fr 1fr; } }
+.cf-tree { padding: 1.1rem 1rem 1.25rem; }
+.cf-tree > .stamp { font-size: 0.85rem; margin-bottom: 0.9rem; }
+.cf-node { display: flex; align-items: center; gap: 0.6rem; }
+.cf-node img { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; flex: none; }
+.cf-node p { margin: 0; line-height: 1.25; }
+.cf-name { display: block; font-family: var(--font-heading); }
+.cf-meta { display: block; font-size: 0.75rem; color: var(--ink-soft); }
+.cf-root img { width: 3.6rem; height: 3.6rem; border: 3px solid var(--stamp-red); }
+.cf-root .cf-name { font-size: 1.2rem; }
+.cf-tree ul { list-style: none; margin: 0; padding: 0 0 0 1.25rem; }
+.cf-tree > ul { padding-left: 1.7rem; }
+.cf-tree li { position: relative; padding: 0.55rem 0 0 0.9rem; }
+.cf-tree li img { filter: grayscale(1); }
+/* connector lines: a trunk down the left of each list, with a stub to each agent */
+.cf-tree li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--stamp-red); }
+.cf-tree li:last-child::before { bottom: auto; height: 1.85rem; }
+.cf-tree li::after { content: ""; position: absolute; left: 0; top: 1.85rem; width: 0.7rem; border-top: 2px solid var(--stamp-red); }
 
 /* ---------- Dispatches ---------- */
 .dispatch-list { display: grid; gap: 1.25rem; }

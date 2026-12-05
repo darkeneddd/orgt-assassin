@@ -20,16 +20,17 @@
   /* ---------- Countdown ---------- */
   function initHero() {
     var box = document.getElementById("countdown");
-    if (G.phase === "ended") {
-      var over = el("p", "game-over stamp stamp--dark", "Game over");
-      box.replaceWith(over);
-      return;
+    var ended = G.phase === "ended";
+    var target = new Date(G.phase === "pre" ? G.startISO : G.endISO);
+    if (ended) {
+      // The clock stays on screen at zero, with the stamp under it.
+      box.parentNode.insertBefore(el("p", "game-over stamp stamp--dark", "Game over"), box.nextSibling);
+    } else {
+      var label = el("p", "countdown-label", G.phase === "live" ? "Game ends in" : "Game starts in");
+      box.parentNode.insertBefore(label, box);
+      var when = el("p", "countdown-when", (G.phase === "live" ? "Ends " : "Starts ") + fmtET(target, true) + " ET");
+      box.parentNode.insertBefore(when, box.nextSibling);
     }
-    var target = new Date(G.phase === "live" ? G.endISO : G.startISO);
-    var label = el("p", "countdown-label", G.phase === "live" ? "Game ends in" : "Game starts in");
-    box.parentNode.insertBefore(label, box);
-    var when = el("p", "countdown-when", (G.phase === "live" ? "Ends " : "Starts ") + fmtET(target, true) + " ET");
-    box.parentNode.insertBefore(when, box.nextSibling);
     var nums = {};
     [["days", "Days"], ["hours", "Hours"], ["minutes", "Min"], ["seconds", "Sec"]].forEach(function (u) {
       var unit = el("div", "unit");
@@ -40,7 +41,7 @@
     });
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function tick() {
-      var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      var s = ended ? 0 : Math.max(0, Math.floor((target - Date.now()) / 1000));
       nums.days.textContent = pad(Math.floor(s / 86400));
       nums.hours.textContent = pad(Math.floor(s / 3600) % 24);
       nums.minutes.textContent = pad(Math.floor(s / 60) % 60);
@@ -48,6 +49,48 @@
     }
     tick();
     setInterval(tick, 1000);
+  }
+
+  /* ---------- Champions (only once the game has ended) ---------- */
+  function initChampions() {
+    var box = document.getElementById("champions");
+    var list = G.champions || [];
+    if (G.phase !== "ended" || !list.length) return;
+    var card = el("div", "card card--flat champs");
+    card.appendChild(el("span", "stamp", "Case closed"));
+    var h = el("h2", null, list.length > 1 ? "Co-champions" : "Champion");
+    h.id = "champ-h";
+    card.appendChild(h);
+    var ul = el("ul", "champ-list");
+    list.forEach(function (p) {
+      var li = el("li");
+      var img = el("img");
+      img.src = p.photo;
+      img.alt = "Headshot of " + p.name;
+      img.width = 400;
+      img.height = 400;
+      var frame = el("div", "champ-photo");
+      frame.appendChild(img);
+      if (p.crown) {
+        // x = center of the head, y = where the crown's base sits, w = its width (all % of the photo)
+        var crown = el("img", "crown");
+        crown.src = "assets/crown.svg";
+        crown.alt = "";
+        crown.style.left = p.crown.x + "%";
+        crown.style.bottom = (100 - p.crown.y) + "%";
+        crown.style.width = p.crown.w + "%";
+        crown.style.transform = "translateX(-50%) rotate(" + (p.crown.tilt || 0) + "deg)";
+        frame.appendChild(crown);
+      }
+      li.appendChild(frame);
+      li.appendChild(el("p", "champ-name", p.name));
+      if (p.note) li.appendChild(el("p", "champ-note", p.note));
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    card.appendChild(el("p", "champ-when", "To be crowned at next semester's welcome back dinner."));
+    box.appendChild(card);
+    box.hidden = false;
   }
 
   /* ---------- Action card ---------- */
@@ -71,7 +114,7 @@
 
     if (G.phase === "ended") {
       card.appendChild(el("h2", null, "Thank you for playing"));
-      card.appendChild(el("p", null, "The game is over. The winner is crowned at ORGT Prom and Memories Night on " + G.crowningDates + "."));
+      card.appendChild(el("p", null, "The game is over. The winner is crowned at next semester's welcome back dinner."));
       return;
     }
 
@@ -134,7 +177,7 @@
       { when: fmtET(start, true), what: "Game starts", done: start },
       { when: "Fridays 9 pm", what: "Weekly dispatch", href: "dispatches.html", done: lastFriday },
       { when: fmtET(end, true), what: "Game ends. The Report a Kill form closes.", done: end },
-      { when: G.crowningDates, what: "Winner crowned at ORGT Prom and Memories Night", done: crownEnd }
+      { when: G.crowningDates, what: "Winner crowned at the welcome back dinner", done: crownEnd }
     ];
 
     var now = new Date();
@@ -193,6 +236,7 @@
   }
 
   initHero();
+  initChampions();
   initAction();
   initGroupMe();
   initTimeline();

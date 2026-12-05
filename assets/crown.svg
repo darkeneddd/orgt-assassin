@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 134" width="200" height="134">
+  <!-- plain black crown with gold trim -->
+  <g fill="#15130f" stroke="#c9a24b" stroke-width="6" stroke-linejoin="miter">
+    <path d="M30 102 L16 34 L62 66 L100 18 L138 66 L184 34 L170 102 Z"/>
+    <path d="M30 102 H170 V126 H30 Z"/>
+  </g>
+  <g fill="#c9a24b">
+    <circle cx="16" cy="30" r="8"/>
+    <circle cx="100" cy="13" r="9"/>
+    <circle cx="184" cy="30" r="8"/>
+  </g>
+</svg>

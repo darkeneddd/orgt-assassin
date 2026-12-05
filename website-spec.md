@@ -40,7 +40,7 @@ window.GAME = {
   signupDeadlineISO: "2026-10-27T23:59:00-04:00",
   pickupStartISO: "2026-10-27",            // weapon pickup Oct 27 to Oct 30
   pickupEndISO: "2026-10-30",
-  crowningDates: "Dec 6",                  // winner crowned at ORGT Prom and Memories Night
+  crowningDates: "Next semester",          // winner crowned at the welcome back dinner
   signupFormUrl: "TODO",     // Microsoft Form link (GT sign-in required, has headshot upload)
   reportFormUrl: "TODO",     // Microsoft Form link (GT sign-in required, has proof upload)
   formMode: "link",          // "link" (default, button opens new tab) or "embed" (iframe, only if it is tested to work)
@@ -65,7 +65,7 @@ Top to bottom:
    - Nov 1 at 12:00 am: game starts
    - Fridays 9 pm (Nov 6, 13, 20, 27, Dec 4): weekly dispatch
    - Dec 2 at midnight: game ends, and the Report a Kill form closes
-   - Dec 6: winner crowned at ORGT Prom and Memories Night
+   - Next semester: winner crowned at the welcome back dinner
    Past items get a stamped "DONE" look; the current item is highlighted.
 3. **Action card** (the main thing on the page, directly under the how-it-works):
    - `phase: "pre"`: show a large "Sign Up" button linking to `signupFormUrl` (opens in a new tab, `rel="noopener"`). Show the signup deadline next to it.
@@ -114,7 +114,7 @@ Use the organizer's rules, trimmed. Dates are TODO.
 - **How to assassinate:** clip the carabiner for real (placing it on someone doesn't count; a backpack they are carrying counts); take a photo or video with target and weapon in frame; submit it through the Report a Kill form with your name, your target's name, and the location; make sure the eliminated person forwards you their target.
 - **Clarifications:** you may not steal or break others' carabiners (you may grab and toss one away if someone is attacking you); lost carabiner: get another at ORGT; personal trips and training trips are not IP trips and are fair game; no assassinating someone who is driving; no clocking in or out of work just to assassinate; the organizer has the final call.
 - **How to win:** the game ends when one assassin remains. If no one remains alone when the game ends (Dec 2 at midnight, end of day), the assassin with the most kills wins. Kills must be submitted through the Report a Kill form before the game ends; reports after that do not count.
-- **Prize:** the winner is crowned at ORGT Prom and Memories Night on Dec 6. Prize itself TODO (previous year: a sash made of carabiners, plus a possible highlight reel).
+- **Prize:** the winner is crowned at next semester's welcome back dinner. Prize itself TODO (previous year: a sash made of carabiners, plus a possible highlight reel).
 - **Weapon pickup:** Oct 27 to Oct 30 at ORGT during open Outpost hours. Only grab one.
 - **FAQ:** lost carabiner, disputes, who has the final call, what if I'm eliminated (forward your target to your killer).
 
