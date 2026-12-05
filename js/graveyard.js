@@ -103,13 +103,13 @@
       count.textContent = (rows.length - fallen - left - purged) + " active, " + fallen + " fallen" +
         (left ? ", " + left + " left the game" : "") + (purged ? ", " + purged + " purged" : "");
       var open = dossiers ? makeDossier() : null;
-      if (open) box.parentNode.insertBefore(el("p", "dossier-hint", "Tap a photo to open that agent's dossier."), box);
+      if (open) box.parentNode.insertBefore(el("p", "dossier-hint", "Tap a photo to open that agent's file."), box);
       rows.forEach(function (p) {
         var li = tomb(p);
         if (open && dossiers[p.name]) {
           var b = el("button", "tomb-open");
           b.type = "button";
-          b.setAttribute("aria-label", "Open the dossier for " + p.name);
+          b.setAttribute("aria-label", "Open the file for " + p.name);
           b.addEventListener("click", function () { open(p, dossiers[p.name]); });
           li.appendChild(b);
         }
